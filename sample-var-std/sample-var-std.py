@@ -1,9 +1,11 @@
-import numpy as np
-
 def sample_var_std(x: list) -> dict:
-    x = np.asarray(x)
+    n = len(x)
+    m = sum(x) / n
 
-    return {
-        "variance": np.var(x, ddof=1),
-        "standard_deviation": np.std(x, ddof=1)
-    }
+    ss = 0.0
+    for v in x:
+        t = v - m
+        ss += t * t
+
+    var = ss / (n - 1)
+    return {"variance": var, "standard_deviation": var ** 0.5}
