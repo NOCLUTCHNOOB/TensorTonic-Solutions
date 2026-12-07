@@ -1,10 +1,5 @@
-def poly(coeffs, x):
-    result = 0.0
-    for c in reversed(coeffs):
-        result = result * x + c
-    return result
-
-def finite_difference_derivative(coefficients: list, x: float, h: float) -> tuple[float, float, float]:
-    fx = poly(coefficients, x)
-    fxh = poly(coefficients, x + h)
-    return (fx, fxh, (fxh - fx) / h)
+def finite_difference_derivative(coefficients, x, h):
+    xh = x + h
+    fx = sum(c * x**i for i, c in enumerate(coefficients))
+    fxh = sum(c * xh**i for i, c in enumerate(coefficients))
+    return fx, fxh, (fxh - fx) / h
