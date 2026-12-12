@@ -1,5 +1,8 @@
-def euclidean_distance(x: list, y: list) -> float:
-    """
-    Returns the Euclidean distance as a Python float.
-    """
-    return (sum(((x[i]-y[i])**2) for i in range(len(x))))**(1/2)
+from math import sqrt
+
+def euclidean_distance(x, y):
+    s = 0.0
+    for a, b in zip(x, y):
+        d = a - b
+        s += d * d
+    return sqrt(s)
